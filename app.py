@@ -419,7 +419,7 @@ if prompt := st.chat_input("Enter your startup or project idea..."):
                 for p in perspectives:
                     up=f"Perspective:{p}\nDetail:{detail_level}\nIdea:{prompt}"
                     r=client.chat.completions.create(
-                        model="llama-3.1-8b-instant",
+                        model="openai/gpt-oss-20b",
                         messages=[
                             {"role":"system","content":SYSTEM_PROMPT},
                             {"role":"user","content":up}
@@ -428,7 +428,7 @@ if prompt := st.chat_input("Enter your startup or project idea..."):
             else:
                 up=f"Perspective:{selected_perspective}\nDetail:{detail_level}\nIdea:{prompt}"
                 r=client.chat.completions.create(
-                    model="llama-3.1-8b-instant",
+                    model="openai/gpt-oss-20b",
                     messages=[
                         {"role":"system","content":SYSTEM_PROMPT},
                         {"role":"user","content":up}
